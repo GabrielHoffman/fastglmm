@@ -568,9 +568,12 @@ static ModelFitList lmFitResponses(
         // Rescale residuals by weights afterward
         //  since input X and y are scaled before lm()
         fit.residuals /= Wsqrt.col(j);
-        fit.mu /= Wsqrt.col(j);
 			}
 
+			if( md >= MOST){
+        fit.mu /= Wsqrt.col(j);
+      }
+      
 	    // save result to list
 	    fitList.at(j) =  fit;
 		}
