@@ -50,5 +50,5 @@ terms(fit)
 #> attr(,"response")
 #> [1] 1
 #> attr(,".Environment")
-#> <environment: 0x177394bc0>
+#> <environment: 0x170ca1580>
 ```

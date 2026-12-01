@@ -73,6 +73,6 @@ linearHypothesis(fit, "trtdrug")
 #> Model 2: y ~ trt + I(week > 2) + (1 | ID)
 #> 
 #>   Res.Df Df      F Pr(>F)
-#> 1 106.31                 
-#> 2 105.31  1 2.1589 0.1447
+#> 1    133                 
+#> 2    132  1 2.1589 0.1441
 ```

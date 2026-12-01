@@ -40,10 +40,10 @@ fit <- fastglmm(y ~ trt + I(week > 2) + (1 | ID),
 
 anova(fit)
 #> Analysis of Variance Table
-#>             df1    df2      F   Pr(>F)    
-#> (Intercept)   1 223.72 25.791 8.01e-07 ***
-#> trt           2 108.33  1.111 0.332967    
-#> I(week > 2)   1 490.21 12.655 0.000411 ***
+#>             df1    df2      F    Pr(>F)    
+#> (Intercept)   1 271.63 25.791 7.078e-07 ***
+#> trt           2 135.70  1.111 0.3322207    
+#> I(week > 2)   1 492.09 12.655 0.0004108 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```

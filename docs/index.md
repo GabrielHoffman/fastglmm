@@ -54,7 +54,6 @@ the same as using `lme4::lmer(..., REML=FALSE)`.
 \
 `fit`` ``<-`` `[`fastlmm`](http://gabrielhoffman.github.io/fastglmm/reference/fastlmm.md)`(``Reaction`` ``~`` ``Days`` ``+`` ``(``1`` ``|`` ``Subject``)``, ``sleepstudy``)`\
 \
-[`summary`](https://rdrr.io/r/base/summary.html)`(``fit``)`\
 `fit`\
 `#> `\
 `#> Call:`\

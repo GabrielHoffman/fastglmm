@@ -131,16 +131,16 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div><!--header-->
 <div class="contents">
 
-<p><code>#include &lt;<a class="el" href="progressbar_8h_source.html">progressbar.h</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="_progress_bar_8h_source.html">ProgressBar.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a0d3b3c0a0136b35b612938abd8657342" id="r_a0d3b3c0a0136b35b612938abd8657342"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0d3b3c0a0136b35b612938abd8657342">ProgressBar</a> (const int &amp;total)</td></tr>
-<tr class="memitem:a2554aade8f291928e3089ad7b46a016e" id="r_a2554aade8f291928e3089ad7b46a016e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2554aade8f291928e3089ad7b46a016e">update</a> (const int &amp;progress, ostream &amp;strm)</td></tr>
+<tr class="memitem:a08e5a7fdc0930a6f7507a0ec26d8d7fe" id="r_a08e5a7fdc0930a6f7507a0ec26d8d7fe"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a08e5a7fdc0930a6f7507a0ec26d8d7fe">ProgressBar</a> (int total, std::ostream &amp;os=std::cout, int width=50)</td></tr>
+<tr class="memitem:abae3181c7506c2291254e27ed0cedf4f" id="r_abae3181c7506c2291254e27ed0cedf4f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abae3181c7506c2291254e27ed0cedf4f">update</a> (int done)</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a0d3b3c0a0136b35b612938abd8657342" name="a0d3b3c0a0136b35b612938abd8657342"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d3b3c0a0136b35b612938abd8657342">&#9670;&#160;</a></span>ProgressBar()</h2>
+<a id="a08e5a7fdc0930a6f7507a0ec26d8d7fe" name="a08e5a7fdc0930a6f7507a0ec26d8d7fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08e5a7fdc0930a6f7507a0ec26d8d7fe">&#9670;&#160;</a></span>ProgressBar()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -151,8 +151,17 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">ProgressBar::ProgressBar </td>
           <td>(</td>
-          <td class="paramtype">const int &amp;</td>          <td class="paramname"><span class="paramname"><em>total</em></span></td><td>)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>total</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::cout</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span><span class="paramdefsep"> = </span><span class="paramdefval">50</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -165,29 +174,33 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a2554aade8f291928e3089ad7b46a016e" name="a2554aade8f291928e3089ad7b46a016e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2554aade8f291928e3089ad7b46a016e">&#9670;&#160;</a></span>update()</h2>
+<a id="abae3181c7506c2291254e27ed0cedf4f" name="abae3181c7506c2291254e27ed0cedf4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abae3181c7506c2291254e27ed0cedf4f">&#9670;&#160;</a></span>update()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void ProgressBar::update </td>
           <td>(</td>
-          <td class="paramtype">const int &amp;</td>          <td class="paramname"><span class="paramname"><em>progress</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>done</em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype">ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>strm</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>inst/include/<a class="el" href="progressbar_8h_source.html">progressbar.h</a></li>
+<li>inst/include/<a class="el" href="_progress_bar_8h_source.html">ProgressBar.h</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

@@ -617,22 +617,25 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>        <span class="comment">// Rescale residuals by weights afterward</span></div>
 <div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>        <span class="comment">//  since input X and y are scaled before lm()</span></div>
 <div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>        fit.residuals /= Wsqrt.col(j);</div>
-<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>        fit.mu /= Wsqrt.col(j);</div>
-<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>            }</div>
-<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span> </div>
-<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>        <span class="comment">// save result to list</span></div>
-<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>        fitList.at(j) =  fit;</div>
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>        }</div>
-<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>    }); }); </div>
-<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span> </div>
-<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>    <span class="keywordflow">return</span> fitList;</div>
-<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>}</div>
+<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>            }</div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span> </div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>            if( md &gt;= MOST){</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>        fit.mu /= Wsqrt.col(j);</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>      }</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>      </div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>        <span class="comment">// save result to list</span></div>
+<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>        fitList.at(j) =  fit;</div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>        }</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>    }); }); </div>
 <div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span> </div>
-<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>}</div>
-<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span> </div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>    <span class="keywordflow">return</span> fitList;</div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>}</div>
 <div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span> </div>
-<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span> </div>
-<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>}</div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span> </div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span> </div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span> </div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="a_clean_data_8h_html"><div class="ttname"><a href="_clean_data_8h.html">CleanData.h</a></div></div>
 <div class="ttc" id="a_model_fit_8h_html"><div class="ttname"><a href="_model_fit_8h.html">ModelFit.h</a></div></div>
 <div class="ttc" id="aclassfastglmm_lib_1_1_model_fit_html"><div class="ttname"><a href="classfastglmm_lib_1_1_model_fit.html">fastglmmLib::ModelFit</a></div><div class="ttdef"><b>Definition</b> ModelFit.h:37</div></div>

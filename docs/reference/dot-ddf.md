@@ -50,5 +50,5 @@ fit <- fastglmm(y ~ trt + I(week > 2) + (1 | ID),
 # denominator degrees of freedom 
 # used for hypothesis testing below
 ddf(fit)
-#> [1] 223.7220 105.3093 111.5378 490.2091
+#> [1] 271.6314 131.9963 139.6270 492.0855
 ```

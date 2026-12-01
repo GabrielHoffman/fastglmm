@@ -1,9 +1,9 @@
 # Changelog
 
-## fastglmm 0.4.24
+## fastglmm 0.4.25
 
-- Nov 9, 2026
-- fix issue with Satterthwait ddf with REML
+- Nov 30, 2026
+- bug fix for linear regression
 
 ## fastglmm 0.4.23
 

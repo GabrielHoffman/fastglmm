@@ -486,21 +486,24 @@
 \DoxyCodeLine{00568\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Rescale\ residuals\ by\ weights\ afterward}}
 \DoxyCodeLine{00569\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ since\ input\ X\ and\ y\ are\ scaled\ before\ lm()}}
 \DoxyCodeLine{00570\ \ \ \ \ \ \ \ \ fit.residuals\ /=\ Wsqrt.col(j);}
-\DoxyCodeLine{00571\ \ \ \ \ \ \ \ \ fit.mu\ /=\ Wsqrt.col(j);}
-\DoxyCodeLine{00572\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00573\ }
-\DoxyCodeLine{00574\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ save\ result\ to\ list}}
-\DoxyCodeLine{00575\ \ \ \ \ \ \ \ \ fitList.at(j)\ =\ \ fit;}
-\DoxyCodeLine{00576\ \ \ \ \ \ \ \ \ \}}
-\DoxyCodeLine{00577\ \ \ \ \ \});\ \});\ }
-\DoxyCodeLine{00578\ }
-\DoxyCodeLine{00579\ \ \ \ \ \textcolor{keywordflow}{return}\ fitList;}
-\DoxyCodeLine{00580\ \}}
+\DoxyCodeLine{00571\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00573\ \ \ \ \ \ \ \ \ \ \ \ \ if(\ md\ >=\ MOST)\{}
+\DoxyCodeLine{00574\ \ \ \ \ \ \ \ \ fit.mu\ /=\ Wsqrt.col(j);}
+\DoxyCodeLine{00575\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00576\ \ \ \ \ \ \ }
+\DoxyCodeLine{00577\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ save\ result\ to\ list}}
+\DoxyCodeLine{00578\ \ \ \ \ \ \ \ \ fitList.at(j)\ =\ \ fit;}
+\DoxyCodeLine{00579\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00580\ \ \ \ \ \});\ \});\ }
 \DoxyCodeLine{00581\ }
-\DoxyCodeLine{00582\ \}}
-\DoxyCodeLine{00583\ }
+\DoxyCodeLine{00582\ \ \ \ \ \textcolor{keywordflow}{return}\ fitList;}
+\DoxyCodeLine{00583\ \}}
 \DoxyCodeLine{00584\ }
-\DoxyCodeLine{00585\ }
-\DoxyCodeLine{00586\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00585\ \}}
+\DoxyCodeLine{00586\ }
+\DoxyCodeLine{00587\ }
+\DoxyCodeLine{00588\ }
+\DoxyCodeLine{00589\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}
