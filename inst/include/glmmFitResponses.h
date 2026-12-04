@@ -120,10 +120,11 @@ ModelFitGLMMList
   tbb::mutex myMutex; // avoid issue with rdf and hatvalues
 
   // Parallel part using Thread Building Blocks
+  int blockSize = Y.n_cols / nthreads;
   tbb::task_arena limited_arena(nthreads);
   limited_arena.execute([&] {
   tbb::parallel_for(
-    tbb::blocked_range<int>(0, Y.n_cols, 10), 
+    tbb::blocked_range<int>(0, Y.n_cols, blockSize), 
     [&](const tbb::blocked_range<int>& r){ 
 
     disable_parallel_blas();
@@ -146,11 +147,13 @@ ModelFitGLMMList
 
       fastglmm fit = fastglmm<vec, T2, T3>(y, X_clean, dcmp_lcl, w, offset, family[j], md, tol, tol_eta, maxit, lambda, -1, left, right, false, doCoxReid, REML);
 
-      tbb::mutex::scoped_lock myLock(myMutex); 
-      result.at(j) = fit.get_result();
-      result.at(j).ID = ids[j];
+      {
+        tbb::mutex::scoped_lock myLock(myMutex); 
+        result.at(j) = fit.get_result();
+        result.at(j).ID = ids[j];
+      }
     }
-  }); });
+  }); });  
   
   return result;
 }

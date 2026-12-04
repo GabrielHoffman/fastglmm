@@ -221,7 +221,7 @@ fastlmm<T1, T2, T3>::fastlmm(
   Yu = U.t() * Y;
   Xu = U.t() * X;
   T2 XX = X.t() * X;
-  Gamma_XX = X.t() * X - Xu.t() * Xu;
+  Gamma_XX = XX - Xu.t() * Xu;
   Gamma_XY = X.t() * Y - Xu.t() * Yu; 
   inv_s_delta_Xu = mat( Xu.n_rows, Xu.n_cols);
 
