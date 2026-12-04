@@ -117,18 +117,8 @@ ModelFitGLMMList
   // store results
   ModelFitGLMMList result(Y.n_cols, ModelFitGLMM());
 
-  tbb::mutex myMutex; // avoid issue with rdf and hatvalues
-
-  // Parallel part using Thread Building Blocks
-  int blockSize = 10; //Y.n_cols / nthreads;
-  // Rcpp::Rcout << "blockSize: " << blockSize << endl;
-  tbb::task_arena limited_arena(nthreads);
-  limited_arena.execute([&] {
-  tbb::parallel_for(
-    tbb::blocked_range<int>(0, Y.n_cols, blockSize), 
-    [&](const tbb::blocked_range<int>& r){ 
-
-    disable_parallel_blas();
+  if( nthreads == 1 ){
+   disable_parallel_blas();
 
     T1 y;
     vec w;
@@ -137,7 +127,7 @@ ModelFitGLMMList
     spectralDecomp dcmp_lcl(dcmp);
 
     // iterate through responses 
-    for (int j = r.begin(); j != r.end(); ++j) { 
+    for (int j = 0; j != Y.n_cols; ++j) { 
 
       y = Y.col(j);
       w = weights;
@@ -148,13 +138,48 @@ ModelFitGLMMList
 
       fastglmm fit = fastglmm<vec, T2, T3>(y, X_clean, dcmp_lcl, w, offset, family[j], md, tol, tol_eta, maxit, lambda, -1, left, right, false, doCoxReid, REML);
 
-      {
-        tbb::mutex::scoped_lock myLock(myMutex); 
-        result.at(j) = fit.get_result();
-        result.at(j).ID = ids[j];
-      }
+      result.at(j) = fit.get_result();
+      result.at(j).ID = ids[j];
     }
-  }); });  
+
+  }else{
+
+    tbb::mutex myMutex; // avoid issue with rdf and hatvalues
+    // Parallel part using Thread Building Blocks
+    tbb::task_arena limited_arena(nthreads);
+    limited_arena.execute([&] {
+    tbb::parallel_for(
+      tbb::blocked_range<int>(0, Y.n_cols, 10), 
+      [&](const tbb::blocked_range<int>& r){ 
+
+      disable_parallel_blas();
+
+      T1 y;
+      vec w;
+      uvec idx;
+      // need local version due to reweighting
+      spectralDecomp dcmp_lcl(dcmp);
+
+      // iterate through responses 
+      for (int j = r.begin(); j != r.end(); ++j) { 
+
+        y = Y.col(j);
+        w = weights;
+
+        idx = unique(join_cols(find_nan(y), idx_drop));
+        y.elem(idx).zeros();
+        w.elem(idx).zeros();
+
+        fastglmm fit = fastglmm<vec, T2, T3>(y, X_clean, dcmp_lcl, w, offset, family[j], md, tol, tol_eta, maxit, lambda, -1, left, right, false, doCoxReid, REML);
+
+        {
+          tbb::mutex::scoped_lock myLock(myMutex); 
+          result.at(j) = fit.get_result();
+          result.at(j).ID = ids[j];
+        }
+      }
+    }); });  
+  }
   
   return result;
 }
