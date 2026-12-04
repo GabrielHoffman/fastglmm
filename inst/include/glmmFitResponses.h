@@ -121,6 +121,7 @@ ModelFitGLMMList
 
   // Parallel part using Thread Building Blocks
   int blockSize = Y.n_cols / nthreads;
+  Rcpp::Rcout << "blockSize: " << blockSize << endl;
   tbb::task_arena limited_arena(nthreads);
   limited_arena.execute([&] {
   tbb::parallel_for(
