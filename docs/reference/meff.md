@@ -65,5 +65,5 @@ fit <- fastglmm.nb(form, PsychAD)
 # effective number of independent measurements per subject
 meff(fit)
 #>     m.mean        rho    m.eff    m.max  fraction
-#> 1 202.9564 0.09833771 9.729486 10.16904 0.9567754
+#> 1 202.9564 0.09833767 9.729489 10.16904 0.9567754
 ```

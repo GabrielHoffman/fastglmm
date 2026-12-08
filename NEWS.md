@@ -1,4 +1,9 @@
 
+# fastglmm 0.4.26
+ - Dec 7, 2026
+ - faster convergence for GLMM.
+ - handle bi-stable delta-theta system
+
 # fastglmm 0.4.25
  - Nov 30, 2026
  - bug fix for linear regression

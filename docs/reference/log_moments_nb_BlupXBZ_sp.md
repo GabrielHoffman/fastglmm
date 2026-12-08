@@ -107,5 +107,5 @@ log_moments_nb_BlupXBZ_sp(
   dcmpMethod = "categorical"
   )
 #>   var.signal var.noise     alpha
-#> 1 0.05857858 0.4090961 0.4377018
+#> 1 0.05857857 0.4090961 0.4377018
 ```

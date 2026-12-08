@@ -121,48 +121,77 @@
 \DoxyCodeLine{00117\ \ \ \textcolor{comment}{//\ store\ results}}
 \DoxyCodeLine{00118\ \ \ \doxymbox{\hyperlink{namespacefastglmm_lib_aa845d99c94d3583204551aea51dad721}{ModelFitGLMMList}}\ result(Y.n\_cols,\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_g_l_m_m}{ModelFitGLMM}}());}
 \DoxyCodeLine{00119\ }
-\DoxyCodeLine{00120\ \ \ tbb::mutex\ myMutex;\ \textcolor{comment}{//\ avoid\ issue\ with\ rdf\ and\ hatvalues}}
-\DoxyCodeLine{00121\ }
-\DoxyCodeLine{00122\ \ \ \textcolor{comment}{//\ Parallel\ part\ using\ Thread\ Building\ Blocks}}
-\DoxyCodeLine{00123\ \ \ tbb::task\_arena\ limited\_arena(nthreads);}
-\DoxyCodeLine{00124\ \ \ limited\_arena.execute([\&]\ \{}
-\DoxyCodeLine{00125\ \ \ tbb::parallel\_for(}
-\DoxyCodeLine{00126\ \ \ \ \ tbb::blocked\_range<int>(0,\ Y.n\_cols,\ 10),\ }
-\DoxyCodeLine{00127\ \ \ \ \ [\&](\textcolor{keyword}{const}\ tbb::blocked\_range<int>\&\ r)\{\ }
+\DoxyCodeLine{00120\ \ \ \textcolor{keywordflow}{if}(\ nthreads\ ==\ 1\ )\{}
+\DoxyCodeLine{00121\ \ \ \ disable\_parallel\_blas();}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ T1\ y;}
+\DoxyCodeLine{00124\ \ \ \ \ vec\ w;}
+\DoxyCodeLine{00125\ \ \ \ \ uvec\ idx;}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ need\ local\ version\ due\ to\ reweighting}}
+\DoxyCodeLine{00127\ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1spectral_decomp}{spectralDecomp}}\ dcmp\_lcl(dcmp);}
 \DoxyCodeLine{00128\ }
-\DoxyCodeLine{00129\ \ \ \ \ disable\_parallel\_blas();}
-\DoxyCodeLine{00130\ }
-\DoxyCodeLine{00131\ \ \ \ \ T1\ y;}
-\DoxyCodeLine{00132\ \ \ \ \ vec\ w;}
-\DoxyCodeLine{00133\ \ \ \ \ uvec\ idx;}
-\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{//\ need\ local\ version\ due\ to\ reweighting}}
-\DoxyCodeLine{00135\ \ \ \ \ spectralDecomp\ dcmp\_lcl(dcmp);}
-\DoxyCodeLine{00136\ }
-\DoxyCodeLine{00137\ \ \ \ \ \textcolor{comment}{//\ iterate\ through\ responses\ }}
-\DoxyCodeLine{00138\ \ \ \ \ for\ (int\ j\ =\ r.begin();\ j\ !=\ r.end();\ ++j)\ \{\ }
-\DoxyCodeLine{00139\ }
-\DoxyCodeLine{00140\ \ \ \ \ \ \ y\ =\ Y.col(j);}
-\DoxyCodeLine{00141\ \ \ \ \ \ \ w\ =\ weights;}
-\DoxyCodeLine{00142\ }
-\DoxyCodeLine{00143\ \ \ \ \ \ \ idx\ =\ unique(join\_cols(find\_nan(y),\ idx\_drop));}
-\DoxyCodeLine{00144\ \ \ \ \ \ \ y.elem(idx).zeros();}
-\DoxyCodeLine{00145\ \ \ \ \ \ \ w.elem(idx).zeros();}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ iterate\ through\ responses\ }}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ !=\ Y.n\_cols;\ ++j)\ \{\ }
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ \ \ y\ =\ Y.col(j);}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ w\ =\ weights;}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \ \ \ \ \ \ idx\ =\ unique(join\_cols(find\_nan(y),\ idx\_drop));}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ y.elem(idx).zeros();}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ w.elem(idx).zeros();}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastglmm}{fastglmm}}\ fit\ =\ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastglmm_a53aff4890d4d14e44f36a10f32be3e7f}{fastglmm<vec,\ T2,\ T3>}}(y,\ X\_clean,\ dcmp\_lcl,\ w,\ offset,\ family[j],\ md,\ tol,\ tol\_eta,\ maxit,\ lambda,\ -\/1,\ left,\ right,\ \textcolor{keyword}{false},\ doCoxReid,\ REML);}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \ \ \ \ \ \ result.at(j)\ =\ fit.\doxymbox{\hyperlink{classfastglmm_lib_1_1fastglmm_a3cfc852df4bdf93a5805e0b0c7466209}{get\_result}}();}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ result.at(j).\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_a77fa3b847607cd5b1bb659078a17f55a}{ID}}\ =\ ids[j];}
+\DoxyCodeLine{00143\ \ \ \ \ \}}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \ \ \}\textcolor{keywordflow}{else}\{}
 \DoxyCodeLine{00146\ }
-\DoxyCodeLine{00147\ \ \ \ \ \ \ fastglmm\ fit\ =\ fastglmm<vec,\ T2,\ T3>(y,\ X\_clean,\ dcmp\_lcl,\ w,\ offset,\ family[j],\ md,\ tol,\ tol\_eta,\ maxit,\ lambda,\ -\/1,\ left,\ right,\ false,\ doCoxReid,\ REML);}
-\DoxyCodeLine{00148\ }
-\DoxyCodeLine{00149\ \ \ \ \ \ \ tbb::mutex::scoped\_lock\ myLock(myMutex);\ }
-\DoxyCodeLine{00150\ \ \ \ \ \ \ result.at(j)\ =\ fit.get\_result();}
-\DoxyCodeLine{00151\ \ \ \ \ \ \ result.at(j).ID\ =\ ids[j];}
-\DoxyCodeLine{00152\ \ \ \ \ \}}
-\DoxyCodeLine{00153\ \ \ \});\ \});}
-\DoxyCodeLine{00154\ \ \ }
-\DoxyCodeLine{00155\ \ \ \textcolor{keywordflow}{return}\ result;}
-\DoxyCodeLine{00156\ \}}
-\DoxyCodeLine{00157\ }
-\DoxyCodeLine{00158\ }
-\DoxyCodeLine{00159\ \}\ \textcolor{comment}{//\ end\ namespace}}
-\DoxyCodeLine{00160\ }
-\DoxyCodeLine{00161\ }
-\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00147\ \ \ \ \ tbb::mutex\ myMutex;\ \textcolor{comment}{//\ avoid\ issue\ with\ rdf\ and\ hatvalues}}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{comment}{//\ Parallel\ part\ using\ Thread\ Building\ Blocks}}
+\DoxyCodeLine{00149\ \ \ \ \ tbb::task\_arena\ limited\_arena(nthreads);}
+\DoxyCodeLine{00150\ \ \ \ \ limited\_arena.execute([\&]\ \{}
+\DoxyCodeLine{00151\ \ \ \ \ tbb::parallel\_for(}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ tbb::blocked\_range<int>(0,\ Y.n\_cols,\ 10),\ }
+\DoxyCodeLine{00153\ \ \ \ \ \ \ [\&](\textcolor{keyword}{const}\ tbb::blocked\_range<int>\&\ r)\{\ }
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ \ \ \ \ disable\_parallel\_blas();}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00157\ \ \ \ \ \ \ T1\ y;}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ vec\ w;}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ uvec\ idx;}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \textcolor{comment}{//\ need\ local\ version\ due\ to\ reweighting}}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ spectralDecomp\ dcmp\_lcl(dcmp);}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \textcolor{comment}{//\ iterate\ through\ responses\ }}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ for\ (int\ j\ =\ r.begin();\ j\ !=\ r.end();\ ++j)\ \{\ }
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ y\ =\ Y.col(j);}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ w\ =\ weights;}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ idx\ =\ unique(join\_cols(find\_nan(y),\ idx\_drop));}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ y.elem(idx).zeros();}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ w.elem(idx).zeros();}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ fastglmm\ fit\ =\ fastglmm<vec,\ T2,\ T3>(y,\ X\_clean,\ dcmp\_lcl,\ w,\ offset,\ family[j],\ md,\ tol,\ tol\_eta,\ maxit,\ lambda,\ -\/1,\ left,\ right,\ false,\ doCoxReid,\ REML);}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ tbb::mutex::scoped\_lock\ myLock(myMutex);\ }
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ result.at(j)\ =\ fit.get\_result();}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \ \ result.at(j).ID\ =\ ids[j];}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00181\ \ \ \ \ \});\ \});\ \ }
+\DoxyCodeLine{00182\ \ \ \}}
+\DoxyCodeLine{00183\ \ \ }
+\DoxyCodeLine{00184\ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00185\ \}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \}\ \textcolor{comment}{//\ end\ namespace}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

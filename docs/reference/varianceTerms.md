@@ -53,5 +53,5 @@ fit <- fastglmm.nb(form, PsychAD)
 
 varianceTerms(fit)
 #>     SubID 
-#> 0.7887434 
+#> 0.7887426 
 ```

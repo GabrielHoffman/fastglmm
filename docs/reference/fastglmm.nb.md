@@ -84,7 +84,7 @@ form <- PTPRG ~ (1|SubID) + offset(log(libSize))
 fit1 <- fastglmm.nb(form, PsychAD)
 coef(summary(fit1))
 #>              Estimate Std. Error     df   t value      Pr(>|t|)
-#> (Intercept) -8.638961 0.04615011 150.93 -187.1927 1.377512e-180
+#> (Intercept) -8.638961 0.04615008 150.93 -187.1928 1.377562e-180
 
 # NB GLMM via Laplace approximation
 # fit2 <- lme4::glmer.nb(form, PsychAD)

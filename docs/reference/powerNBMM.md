@@ -73,11 +73,11 @@ fit <- fastglmm.nb(form, PsychAD[seq(5000),])
 # Power analysis
 powerNBMM(fit = fit, beta = .1, sd_x= 0.5)
 #>          N        f   lambda     power lambda.asymp.m lambda.asymp.mu
-#> SubID 5000 1.311111 16.38888 0.9816171       15.72098        16.31384
+#> SubID 5000 1.311106 16.38883 0.9816168       15.72093        16.31379
 #>       power.asymp.m power.asymp.mu  N.1   m     mu beta   sigSq.a  theta sd_x
-#> SubID     0.9775187      0.9811948 5000 250 1.1454  0.1 0.7421914 0.2349  0.5
+#> SubID     0.9775184      0.9811945 5000 250 1.1454  0.1 0.7421939 0.2349  0.5
 #>       alpha   kappa.m  kappa.mu n_measurements m.mean        rho    m.eff
-#> SubID  0.05 0.9592463 0.9954213             20    250 0.08604907 11.14767
+#> SubID  0.05 0.9592464 0.9954213             20    250 0.08604915 11.14766
 #>          m.max  fraction
-#> SubID 11.62128 0.9592463
+#> SubID 11.62127 0.9592464
 ```

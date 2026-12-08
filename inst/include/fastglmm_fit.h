@@ -131,11 +131,11 @@ fastglmm<T1, T2, T3>::fastglmm(
 	checkResponse(y, this->family);
 
 	GLMWork *work = new GLMWork();
-	vec eta_old;
+	vec eta_old, eta_old2;
 
 	// Initialize eta
 	// just need a rough starting value
-	ModelFitGLM fit_init = GLM(X, y, this->family, LEAST, weights, offset, work, {}, 1e-2, 3, lambda);
+	ModelFitGLM fit_init = GLM(X, y, this->family, LEAST, weights, offset, work, {}, 1e-3, 50, lambda);
 
 	// if GLM fails, 
 	if( ! fit_init.success ){
@@ -144,7 +144,7 @@ fastglmm<T1, T2, T3>::fastglmm(
 		// set _maxit to zero to avoid PQL iterations
 		// set isValid to FALSE
 		work->w = vec(y.n_elem, fill::value(1));
-			this->dcmp.reweight(work->w);
+		this->dcmp.reweight(work->w);
 		fit = fastlmm(y, X, this->dcmp, work->w, LEAST, lambda, REML);
 		fit.eval_delta( 1 ); 
 		_maxit = 0;
@@ -172,18 +172,27 @@ fastglmm<T1, T2, T3>::fastglmm(
 			fam->setOverdispersion( theta );
 		}
 
-		// update mu, eta, z, w, eta, 
-		if( niter_pql == 0){
-			work->eta = work->eta + offset;
-		}else{
+		// update mu, eta, z, w, eta, 		
+		if( niter_pql > 0){
+			// 
+			if( niter_pql > 1) eta_old2 = eta_old;
 			eta_old = work->eta;
 			work->eta = fit.fitted() + offset;
+		}
 
-			// convergence criteria based on norm of eta change
+		if( niter_pql > 2){
+			// if change in eta is small, break from PQL loop
 			if( norm(work->eta - eta_old) < tol_eta){
 				break;
 			}
-		}
+			// also compare eta to values from 2 interations back
+			// this handles the rare case where estimating delta
+			// and theta produce a bistable system that
+			// jumps between two similar states
+			if( norm(work->eta - eta_old2) < tol_eta){
+				break;
+			}
+		}		
 
 		// entries with zero weights have NAN value
 		work->eta.elem( idx_drop ).zeros();
@@ -203,7 +212,6 @@ fastglmm<T1, T2, T3>::fastglmm(
 			theta = fam->getOverdispersion();		
 	    // vec x = work->eta - log(theta);
 	    // work->w = weights % (theta * (0.5 * (1.0 + tanh(0.5 * x))));
-
 	    work->w = weights % (theta * work->mu / (theta + work->mu));
 
 		}else if( fam->family() == "PoissonLog" ){
