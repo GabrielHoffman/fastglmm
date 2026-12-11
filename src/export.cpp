@@ -54,7 +54,11 @@ List fastlmm_mm(
     fit.estimate_delta( left, right, tol );
   }
 
-  return toList(fit);
+  List res = toList(fit);
+  res["y"] = y;
+  res["weights"] = fit.get_weights();
+
+  return res;
 }
 
 // [[Rcpp::export(".fastlmm_ms")]]
@@ -88,7 +92,11 @@ List fastlmm_ms(
     fit.estimate_delta( left, right, tol );
   }
 
-  return toList(fit);
+  List res = toList(fit);
+  res["y"] = y;
+  res["weights"] = fit.get_weights();
+  
+  return res;
 }
 
 
@@ -124,7 +132,11 @@ List fastlmm_sm(
     fit.estimate_delta( left, right, tol );
   }
 
-  return toList(fit);
+  List res = toList(fit);
+  res["y"] = y;
+  res["weights"] = fit.get_weights();
+  
+  return res;
 }
 
 // [[Rcpp::export(".fastlmm_ss")]]
@@ -158,7 +170,11 @@ List fastlmm_ss(
     fit.estimate_delta( left, right, tol );
   }
 
-  return toList(fit);
+  List res = toList(fit);
+  res["y"] = y;
+  res["weights"] = fit.get_weights();
+  
+  return res;
 }
 
 
@@ -216,7 +232,11 @@ List fastglmm_mm(
   // initialize
   fastglmm fit = fastglmm<vec,mat,mat>(y, X, dcmp, weights, offset, family, md, tol, tol_eta, maxit, lambda, delta, left, right, true, doCoxReid, REML);
 
-  return toList(fit);
+  List res = toList(fit);
+  res["y"] = y;
+  res["weights"] = fit.get_weights();
+  
+  return res;
 }
 
 
@@ -253,7 +273,11 @@ List fastglmm_ms(
   // initialize
   fastglmm fit = fastglmm<vec,mat,sp_mat>(y, X, dcmp, weights, offset, family, md, tol, tol_eta, maxit, lambda, delta, left, right, true, doCoxReid, REML);
 
-  return toList(fit);
+  List res = toList(fit);
+  res["y"] = y;
+  res["weights"] = fit.get_weights();
+  
+  return res;
 }
 
 

@@ -1214,7 +1214,7 @@ residuals.fastlmm <- function(object, type = c("working", "response", "deviance"
   w <- weights(object)
   if( is.null(w) ) w <- 1
 
-  r <- object$y / sqrt(w) - fitted(object)
+  r <- object$y - fitted(object)
 
   if (!is.null(object$offset)) {
     r <- r + object$offset

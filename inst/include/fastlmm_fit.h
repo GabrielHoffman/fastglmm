@@ -162,11 +162,11 @@ class fastlmm {
     // Update X, keeping rest constant
     void update_X( const vec &X_);
 
-    vec get_weights(){ return weights;}
+    const vec get_weights() const { return weights;}
 
-    vec get_ru(){ return ru;}
-    vec get_r(){ return r;}
-    vec get_y(){ return Y;}
+    const vec get_ru() const { return ru;}
+    const vec get_r() const { return r;}
+    const vec get_y() const { return Y;}
 
   private:
     vec wsqrt;

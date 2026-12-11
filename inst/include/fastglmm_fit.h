@@ -63,6 +63,9 @@ class fastglmm {
 	const vec fitted() const ;
 	const vec devianceResiduals() const;
 	const vec get_blup() const;
+	const vec get_weights() const {
+		return fit.get_weights();
+	}
 
 	// extract results
   ModelFitGLMM get_result();
