@@ -1,4 +1,8 @@
 
+# fastglmm 0.4.27
+ - Dec 11, 2026
+ - reduce memory usage
+
 # fastglmm 0.4.26
  - Dec 7, 2026
  - faster convergence for GLMM.

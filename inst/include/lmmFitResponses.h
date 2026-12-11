@@ -126,9 +126,14 @@ ModelFitLMMList
 
       fit.estimate_delta( left, right, tol );
 
-      tbb::mutex::scoped_lock myLock(myMutex); 
-      result.at(j) = fit.get_result();
-      result.at(j).ID = ids[j];
+      // get result
+      ModelFitLMM res = fit.get_result();
+      res.ID = ids[j];
+
+      {
+        tbb::mutex::scoped_lock myLock(myMutex); 
+        result.at(j) = res;
+      }
     }
   }); });
 

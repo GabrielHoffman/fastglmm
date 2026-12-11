@@ -217,7 +217,7 @@ class ModelFitLMM : public ModelFit {
   public:  
   // additional information needed beyond ModelFit
   double logLik;
-  vec weights, ru, y;
+  vec ru;
   double delta, sigSq_g, sigSq_e;
   int iter;  
   double w_mean; // Store mean of weights before scaling
@@ -245,9 +245,7 @@ class ModelFitLMM : public ModelFit {
          + arma_bytes(hatvalues)
          + arma_bytes(mu)
          + arma_bytes(devianceResiduals)
-         + arma_bytes(weights) // 1845.73 MB
          + arma_bytes(ru)
-         + arma_bytes(y) // 1845.73 MB
          + arma_bytes(U)
          + arma_bytes(V)
          + arma_bytes(s)
@@ -261,9 +259,7 @@ class ModelFitLMM : public ModelFit {
    // LEAST
   ModelFitLMM(const bool & success, 
               const double &logLik,
-              const vec &weights,
               const vec &ru,
-              const vec &y,
               const double &delta,
               const double &sigSq_g,
               const double &sigSq_e,
@@ -271,15 +267,13 @@ class ModelFitLMM : public ModelFit {
               const double &w_mean,
               const vec &coef) : 
     ModelFit( success, coef),
-    logLik(logLik), weights(weights), ru(ru), y(y), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean)
+    logLik(logLik), ru(ru), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean)
     {} 
 
   // LOW
   ModelFitLMM(const bool & success, 
               const double &logLik,
-              const vec &weights,
               const vec &ru,
-              const vec &y,
               const double &delta,
               const double &sigSq_g,
               const double &sigSq_e,
@@ -289,15 +283,13 @@ class ModelFitLMM : public ModelFit {
               const vec &se, 
               const double &rdf) : 
     ModelFit( success, coef, se, sigSq_e, rdf),
-    logLik(logLik), weights(weights), ru(ru), y(y), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean)
+    logLik(logLik), ru(ru), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean)
     {} 
   
   // MEDIUM
   ModelFitLMM(const bool & success, 
               const double &logLik,
-              const vec &weights,
               const vec &ru,
-              const vec &y,
               const double &delta,
               const double &sigSq_g,
               const double &sigSq_e,
@@ -308,15 +300,13 @@ class ModelFitLMM : public ModelFit {
               const double &rdf, 
               const mat & vcov) : 
     ModelFit( success, coef, se, sigSq_e, rdf, vcov),
-    logLik(logLik), weights(weights), ru(ru), y(y), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean) 
+    logLik(logLik), ru(ru), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean) 
     {} 
 
   // HIGH
   ModelFitLMM(const bool & success, 
               const double &logLik,
-              const vec &weights,
               const vec &ru,
-              const vec &y,
               const double &delta,
               const double &sigSq_g,
               const double &sigSq_e,
@@ -328,15 +318,13 @@ class ModelFitLMM : public ModelFit {
               const mat & vcov, 
               const vec &residuals) : 
     ModelFit( success, coef, se, sigSq_e, rdf, vcov, residuals),
-    logLik(logLik), weights(weights), ru(ru), y(y), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean)
+    logLik(logLik), ru(ru), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean)
     {}   
 
   // MOST
   ModelFitLMM(const bool & success, 
               const double &logLik,
-              const vec &weights,
               const vec &ru,
-              const vec &y,
               const double &delta,
               const double &sigSq_g,
               const double &sigSq_e,
@@ -349,7 +337,7 @@ class ModelFitLMM : public ModelFit {
               const vec &residuals, 
               const vec &hatvalues) : 
     ModelFit( success, coef, se, sigSq_e, rdf, vcov, residuals, hatvalues),
-    logLik(logLik), weights(weights), ru(ru), y(y), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean)
+    logLik(logLik), ru(ru), delta(delta), sigSq_g(sigSq_g), sigSq_e(sigSq_e), iter(iter), w_mean(w_mean)
     {}   
 
     void setUS(const mat &U_, const vec &s_, const mat &V_){

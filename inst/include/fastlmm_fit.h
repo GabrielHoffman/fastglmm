@@ -601,9 +601,7 @@ ModelFitLMM fastlmm<T1, T2, T3>::get_result(
   // initialize with standard entries
   ModelFitLMM res = ModelFitLMM( true, 
                       get_logLik(),
-                      get_weights(),
                       get_ru(),
-                      get_y(),
                       get_delta(),
                       get_sigSq_g(),
                       get_sigSq_e(),
@@ -631,7 +629,7 @@ ModelFitLMM fastlmm<T1, T2, T3>::get_result(
 
   // Precompute values for Satterthwaite DDF to be
   // used later with V and L specified
-  Satterthwaite ddf_sat(res.y.n_elem, res.sigSq_g, res.sigSq_e, s, Xu, Gamma_XX, inv_s_delta, inv_s_delta_Xu, QXX, REML, isGLMM);
+  Satterthwaite ddf_sat(get_y().n_elem, res.sigSq_g, res.sigSq_e, s, Xu, Gamma_XX, inv_s_delta, inv_s_delta_Xu, QXX, REML, isGLMM);
 
   // save precomputed values
   res.hessian_vc = ddf_sat.get_hessian();

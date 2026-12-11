@@ -116,8 +116,16 @@ ModelFitGLMMList
 
   // store results
   ModelFitGLMMList result(Y.n_cols, ModelFitGLMM());
-  if( nthreads == 1 ){
-   disable_parallel_blas();
+  
+  tbb::mutex myMutex; // avoid issue with rdf and hatvalues
+  // Parallel part using Thread Building Blocks
+  tbb::task_arena limited_arena(nthreads);
+  limited_arena.execute([&] {
+  tbb::parallel_for(
+    tbb::blocked_range<int>(0, Y.n_cols, 10), 
+    [&](const tbb::blocked_range<int>& r){ 
+
+    disable_parallel_blas();
 
     T1 y;
     vec w;
@@ -126,79 +134,29 @@ ModelFitGLMMList
     spectralDecomp dcmp_lcl(dcmp);
 
     // iterate through responses 
-    for (int j = 0; j < 1; ++j) { 
+    for (int j = r.begin(); j != r.end(); ++j) { 
+
       y = Y.col(j);
       w = weights;
 
-      // idx = unique(join_cols(find_nan(y), idx_drop));
-      // y.elem(idx).zeros();
-      // w.elem(idx).zeros();
+      idx = unique(join_cols(find_nan(y), idx_drop));
+      y.elem(idx).zeros();
+      w.elem(idx).zeros();
 
+      // fit model
       fastglmm fit = fastglmm<vec, T2, T3>(y, X_clean, dcmp_lcl, w, offset, family[j], md, tol, tol_eta, maxit, lambda, -1, left, right, false, doCoxReid, REML);
 
-      result.at(j) = fit.get_result();
-      result.at(j).ID = ids[j];
-    }
+      // get result
+      ModelFitGLMM res = fit.get_result();
+      res.ID = ids[j];
 
-    // size_t size = 0, size_x = 0;;
-    // for (int j = 0; j < Y.n_cols; ++j) { 
-    //   result.at(j) = result.at(0);
-    //   result.at(j).y.reset();
-    //   result.at(j).weights.reset();
-    //   size += result.at(j).bytes();
-    //   size_x += result.at(j).y.n_elem * sizeof(double); 
-    // }
-
-    // cout << "Size: "<< size / 1024.0 / 1024.0 << " MB\n";
-    // cout << "Size x: "<< size_x / 1024.0 / 1024.0 << " MB\n";
-
-
-
-  }else{
-
-    tbb::mutex myMutex; // avoid issue with rdf and hatvalues
-    // Parallel part using Thread Building Blocks
-    tbb::task_arena limited_arena(nthreads);
-    limited_arena.execute([&] {
-    tbb::parallel_for(
-      tbb::blocked_range<int>(0, Y.n_cols, 10), 
-      [&](const tbb::blocked_range<int>& r){ 
-
-      disable_parallel_blas();
-
-      T1 y;
-      vec w;
-      uvec idx;
-      // need local version due to reweighting
-      spectralDecomp dcmp_lcl(dcmp);
-
-      // iterate through responses 
-      for (int j = r.begin(); j != r.end(); ++j) { 
-
-        y = Y.col(j);
-        w = weights;
-
-        idx = unique(join_cols(find_nan(y), idx_drop));
-        y.elem(idx).zeros();
-        w.elem(idx).zeros();
-
-        // fit model
-        fastglmm fit = fastglmm<vec, T2, T3>(y, X_clean, dcmp_lcl, w, offset, family[j], md, tol, tol_eta, maxit, lambda, -1, left, right, false, doCoxReid, REML);
-
-        // get result
-        ModelFitGLMM res = fit.get_result();
-        res.ID = ids[j];
-        // free memoy not used later
-        res.y.reset(); 
-        res.weights.reset();
-
-        {
-          tbb::mutex::scoped_lock myLock(myMutex); 
-          result.at(j) = res;
-        }
+      {
+        tbb::mutex::scoped_lock myLock(myMutex); 
+        result.at(j) = res;
       }
-    }); });  
-  }
+    }
+  }); });  
+  
   
   return result;
 }
