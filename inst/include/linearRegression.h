@@ -59,17 +59,15 @@ static ModelFit lm(
 	const ModelDetail md = LOW, 
 	const double &lambda = 0,
 	const double &rdf_offset = 0, 
-	LMWork *work = nullptr, 
+	shared_ptr<LMWork> work = nullptr, 
 	const bool estimateDispersion = true, 
 	const bool scaleByDispersion = true) {
 
 	int n = X.n_rows, k = X.n_cols;
 
 	// allocate work, if not already alloc'd
-  bool alloc_local = false;
   if( work == nullptr ){
-  	alloc_local = true;
-      work = new LMWork();
+     work = make_shared<LMWork>();
   }
 
   // QR decomp
@@ -176,9 +174,6 @@ static ModelFit lm(
 			fit.setFittedValues( X*beta );
 			break;
 	}
-
-	// free work if allocated in this function
-  if( alloc_local) delete work;
 
 	return fit;
 }
@@ -318,7 +313,7 @@ static ModelFit wlm(
 	const ModelDetail md = LOW, 
 	const double &lambda = 0, 
 	const double &rdf_offset = 0, 
-	LMWork *work = nullptr) {
+	shared_ptr<LMWork> work = nullptr) {
 
 	ModelFit fit;
 
@@ -378,7 +373,7 @@ static inline vector<ModelFit> lmFitFeatures_standard(
 		arma::mat X(X_design);
 		X.insert_cols(n_covs, X_features.col(0));
 
-		LMWork *work = new LMWork();
+		shared_ptr<LMWork> work = make_shared<LMWork>();
 
 		// iterate through responses 
 	  for (int j = r.begin(); j != r.end(); ++j) {    	
@@ -393,7 +388,6 @@ static inline vector<ModelFit> lmFitFeatures_standard(
 			// save result to list
 			fitList.at(j) =  fit;
 		}  
-		delete work;
 	}); }); 
 
 	return fitList;
@@ -448,7 +442,7 @@ static ModelFitList lmFitFeatures_preproj(
 
 		disable_parallel_blas();
 
-		LMWork *work = new LMWork();
+		shared_ptr<LMWork> work = make_shared<LMWork>();
 
 	    for (int j = r.begin(); j != r.end(); ++j) {    	
 
@@ -466,7 +460,6 @@ static ModelFitList lmFitFeatures_preproj(
 			// save result to list
 			fitList.at(j) =  fit;
 		}  
-		delete work;
 	}); }); 
 
 	return fitList;

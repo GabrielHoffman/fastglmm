@@ -144,6 +144,21 @@ class ModelFit {
     }
 	}
 
+  // return size of data stored in object
+  size_t bytes() const {
+    auto arma_bytes = [](const arma::Mat<double>& m) {
+        return m.n_elem * sizeof(double);
+    };
+    return sizeof(*this)
+         + arma_bytes(coef)
+         + arma_bytes(se)
+         + arma_bytes(vcov)
+         + arma_bytes(residuals)
+         + arma_bytes(hatvalues)
+         + arma_bytes(mu)
+         + arma_bytes(devianceResiduals);  
+  }
+
 	private:
 	void init(){
 		// if model didn't succeed, set values to nan
@@ -217,6 +232,29 @@ class ModelFitLMM : public ModelFit {
 
   // Precomputed values for Sattherthwaite DDF
   mat A_sat, B_sat, hessian_vc;
+
+  size_t bytes() const {
+    auto arma_bytes = [](const arma::Mat<double>& m) {
+        return m.n_elem * sizeof(double);
+    };
+    return sizeof(*this)
+         + arma_bytes(coef)
+         + arma_bytes(se)
+         + arma_bytes(vcov)
+         + arma_bytes(residuals)
+         + arma_bytes(hatvalues)
+         + arma_bytes(mu)
+         + arma_bytes(devianceResiduals)
+         + arma_bytes(weights) // 1845.73 MB
+         + arma_bytes(ru)
+         + arma_bytes(y) // 1845.73 MB
+         + arma_bytes(U)
+         + arma_bytes(V)
+         + arma_bytes(s)
+         + arma_bytes(A_sat)
+         + arma_bytes(B_sat)
+         + arma_bytes(hessian_vc);  
+  }
 
   ModelFitLMM(){}
 

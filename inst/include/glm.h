@@ -106,7 +106,7 @@ static ModelFitGLM GLM(
 				const ModelDetail md = LOW, 
 				const vec &weights = {}, 
 				const vec &offset = {}, 
-				GLMWork *work = nullptr, 
+				shared_ptr<GLMWork> work = nullptr, 
 				const vec &betaInit = {}, 
 				const double &epsilon = 1e-8, 
 				const double &maxit = 25,
@@ -117,10 +117,8 @@ static ModelFitGLM GLM(
 	checkResponse(y, family);
 
 	// allocate work, if not already alloc'd
-  bool alloc_local = false;
   if( work == nullptr ){
-  	alloc_local = true;
-      work = new GLMWork();
+     work = make_shared<GLMWork>();
   }
 
 	ModelFit fit;
@@ -217,9 +215,6 @@ static ModelFitGLM GLM(
 	  fit.varFitted = wvar( work->eta, weights_);
   }
 
-	// free work if allocated in this function
-  if( alloc_local) delete work;
-
 	return ModelFitGLM(fit, family, i);
 }
 
@@ -253,7 +248,7 @@ static ModelFitGLM GLM_NB(
 	const vec &weights = {}, 
 	const vec &offset = {}, 
 	const bool &doCoxReid = true, 
-	GLMWork *work = nullptr, 
+	shared_ptr<GLMWork> work = nullptr, 
 	const vec &betaInit = {}, 
 	const double &epsilon = 1e-8, 
 	const double &maxit = 25, 
@@ -262,10 +257,8 @@ static ModelFitGLM GLM_NB(
 	const double &lambda = 0){
 
 	// allocate work, if not already alloc'd
-  bool alloc_local = false;
   if( work == nullptr ){
-  	alloc_local = true;
-      work = new GLMWork();
+    work = make_shared<GLMWork>();
   }
 
 	ModelFitGLM fit;
@@ -308,9 +301,6 @@ static ModelFitGLM GLM_NB(
 		fit.se = sqrt(diagvec(fit.vcov));
 	}
 	fit.dispersion = 1.0;
-
-	// free work if allocated in this function
-  if( alloc_local) delete work;
 
 	return fit;
 }
@@ -370,7 +360,7 @@ static ModelFitGLMList glmFitFeatures(
 	// Estimate coef using only design matrix
 	// use to initialize coefficients for each feature
 	ModelFitGLM fitInit;
-	GLMWork *work = new GLMWork();
+	shared_ptr<GLMWork> work = make_shared<GLMWork>();
 	if( family == "nb" ){
 		fitInit = GLM_NB(X_design, y, LEAST, weights, offset, doCoxReid, work, {}, epsilon, maxit, epsilon_nb, maxit_nb, lambda);
 
@@ -386,7 +376,6 @@ static ModelFitGLMList glmFitFeatures(
   vec workingResponse(work->z);
   vec workingWeights(square(work->wsqrt));
   workingWeights = workingWeights / mean(workingWeights);
-  delete work;
 
 	ModelFitGLMList fitList(X_features.n_cols, ModelFitGLM());
 
@@ -423,7 +412,7 @@ static ModelFitGLMList glmFitFeatures(
 			arma::mat X(X_design);
 			X.insert_cols(n_covs, X_features.col(0));
 
-			GLMWork *work = new GLMWork();
+			shared_ptr<GLMWork> work = make_shared<GLMWork>();
 
 			// iterate through features 
 	  	for (int j = r.begin(); j != r.end(); ++j) {  
@@ -444,8 +433,6 @@ static ModelFitGLMList glmFitFeatures(
 				// save result to list
 				fitList.at(j) =  fit;
 			}  
-
-			delete work;
 		}); }); 
 	}
 
@@ -515,7 +502,7 @@ static ModelFitGLMList glmFitResponses(
 		disable_parallel_blas();
 
 		// local workspace 
-		GLMWork *work = new GLMWork();
+		shared_ptr<GLMWork> work = make_shared<GLMWork>();
 		vec y, w;
 		uvec idx;
 
@@ -550,7 +537,6 @@ static ModelFitGLMList glmFitResponses(
 			// save result to list
 			fitList.at(j) = fit;
     }  
-		delete work;
 	}); });
 
 	return fitList;

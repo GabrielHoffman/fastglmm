@@ -291,30 +291,30 @@ static shared_ptr<GLMFamily> getGLMFamily( const string &family){
 	shared_ptr<GLMFamily> fam;
 
 	if( family == "gaussian" || family == "gaussian/identity" ){
-		fam = shared_ptr<GLMFamily>(new GaussianIdentity());
+		fam = make_unique<GaussianIdentity>();
 	}
 	else if( family == "binomial/logit" ){
-		fam = shared_ptr<GLMFamily>(new BinomialLogit());
+		fam = make_unique<BinomialLogit>();
 	}
 	else if( family == "binomial/probit" ){
-		fam = shared_ptr<GLMFamily>(new BinomialProbit());
+		fam = make_unique<BinomialProbit>();
 	}
 	else if( family == "poisson/log" ){
-		fam = shared_ptr<GLMFamily>(new PoissonLog());
+		fam = make_unique<PoissonLog>();
 	}
 	else if( family == "quasibinomial/logit" ){
-		fam = shared_ptr<GLMFamily>(new QuasibinomialLogit());
+		fam = make_unique<QuasibinomialLogit>();
 	}
 	else if( family == "quasipoisson/log" ){
-		fam = shared_ptr<GLMFamily>(new QuasipoissonLog());
+		fam = make_unique<QuasipoissonLog>();
 	}
 	else if( family == "nb" ){
-		fam = shared_ptr<GLMFamily>(new NB());
+		fam = make_unique<NB>();
 	}
 	else if( regex_search( family, regex("^nb:")) ){
 		string theta_str = regex_replace( family, regex("^nb:"), "");
 		double theta = atof(theta_str.c_str());
-		fam = shared_ptr<GLMFamily>(new NB(theta));
+		fam = make_unique<NB>(theta);
 	}else{
 		throw invalid_argument( "Invalid GLM family: " + family );
 	}

@@ -130,7 +130,7 @@ fastglmm<T1, T2, T3>::fastglmm(
 
 	checkResponse(y, this->family);
 
-	GLMWork *work = new GLMWork();
+	shared_ptr<GLMWork> work = make_shared<GLMWork>();
 	vec eta_old, eta_old2;
 
 	// Initialize eta
@@ -299,8 +299,6 @@ fastglmm<T1, T2, T3>::fastglmm(
 	mu_mean = robust_mean(mu, 4);
 
 	eta_var = var(eta);
-
-	delete work;
 }
 
 
