@@ -46,7 +46,7 @@ function:
     ## 
     ## Coefficients:
     ## (Intercept)         DxAD          Age      SexMale  
-    ##   -8.579598     1.103112    -0.007246    -0.102996
+    ##   -8.579599     1.103111    -0.007246    -0.102995
 
 ## Hypothesis testing
 
@@ -59,10 +59,10 @@ function:
     ## 
     ## Coefficients:
     ##               Estimate Std. Error    df t value Pr(>|t|)    
-    ## (Intercept)  -8.579598   0.314805 149.9 -27.254   <2e-16 ***
-    ## DxAD          1.103112   0.074407 145.6  14.825   <2e-16 ***
-    ## Age          -0.007246   0.003820 148.2  -1.897   0.0598 .  
-    ## SexMale      -0.102996   0.076649 145.7  -1.344   0.1811    
+    ## (Intercept)  -8.579599   0.314805 152.6 -27.254   <2e-16 ***
+    ## DxAD          1.103111   0.074407 148.3  14.825   <2e-16 ***
+    ## Age          -0.007246   0.003820 150.9  -1.897   0.0597 .  
+    ## SexMale      -0.102995   0.076649 148.3  -1.344   0.1811    
     ## ---
     ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
     ## 
@@ -74,9 +74,9 @@ function:
     ##   delta:   16.74
 
 The PTPRG gene has increased expression in subjects with Alzheimer’s
-disease compared with controls with log fold change \$1.103 and a
-p-value \< 2\times 10^{-16}. The count data shows high overdispersion
-with \theta = 0.2413, where \theta = \infty is equivalent to a Poisson
+disease compared with controls with log fold change 1.103 and a p-value
+\< 2\times 10^{-16}. The count data shows high overdispersion with
+\theta = 0.2413, where \theta = \infty is equivalent to a Poisson
 distribution with no overdispersion.
 
 Note that while 71% of the 60k observations are zero, this is due to a
@@ -95,7 +95,7 @@ work on single cell transcriptomics ([Jiang, et al.,
 [`varpart`](http://gabrielhoffman.github.io/fastglmm/reference/varpart.md)`(``fit``)`
 
     ##           Dx          Age          Sex        SubID   CountNoise    Residuals 
-    ## 0.0375459290 0.0006167199 0.0003253761 0.0602769180 0.3940102045 0.5072248524
+    ## 0.0375458953 0.0006167192 0.0003253733 0.0602769547 0.3940101988 0.5072248587
 
 Variance partitioning analysis quantifies the contribution of each
 variable to the observed variance in PTPRG expression. Alzheimer’s
@@ -110,9 +110,9 @@ remaining 50.7% of the variance is explained by the residuals.
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-    ## R version 4.5.1 (2025-06-13)
+    ## R version 4.6.1 (2026-06-24)
     ## Platform: aarch64-apple-darwin23.6.0
-    ## Running under: macOS Sonoma 14.7.1
+    ## Running under: macOS Golden Gate 27.2.1
     ## 
     ## Matrix products: default
     ## BLAS/LAPACK: /opt/homebrew/Cellar/openblas/0.3.34/lib/libopenblasp-r0.3.34.dylib;  LAPACK version 3.12.0
@@ -127,22 +127,22 @@ remaining 50.7% of the variance is explained by the residuals.
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] fastglmm_0.4.23 nlme_3.1-171   
+    ## [1] fastglmm_0.4.26 nlme_3.1-172   
     ## 
     ## loaded via a namespace (and not attached):
-    ##  [1] sass_0.4.10        generics_0.1.4     lattice_0.23-1     lme4_2.1-0        
-    ##  [5] digest_0.6.39      magrittr_2.0.5     evaluate_1.0.5     grid_4.5.1        
+    ##  [1] sass_0.5.0         generics_0.1.4     lattice_0.23-1     lme4_2.1-0        
+    ##  [5] digest_0.6.39      magrittr_2.0.5     evaluate_1.0.5     grid_4.6.1        
     ##  [9] RColorBrewer_1.1-3 fastmap_1.2.0      jsonlite_2.0.0     Matrix_1.7-6      
-    ## [13] Formula_1.2-6      scales_1.4.0       codetools_0.2-20   textshaping_1.0.5 
-    ## [17] jquerylib_0.1.4    reformulas_0.4.4   Rdpack_2.6.6       abind_1.4-8       
-    ## [21] cli_3.6.6          rlang_1.3.0        rbibutils_2.4.1    splines_4.5.1     
-    ## [25] cachem_1.1.0       yaml_2.3.12        otel_0.2.0         tools_4.5.1       
-    ## [29] nloptr_2.2.1       minqa_1.2.8        dplyr_1.2.1        ggplot2_4.0.3     
+    ## [13] Formula_1.2-6      scales_1.4.0       codetools_0.2-20   textshaping_1.1.0 
+    ## [17] jquerylib_0.1.4    reformulas_0.4.4   abind_1.4-8        Rdpack_2.6.6      
+    ## [21] cli_3.6.6          rlang_1.3.0        rbibutils_2.4.1    splines_4.6.1     
+    ## [25] cachem_1.1.0       yaml_2.3.12        otel_0.3.0         tools_4.6.1       
+    ## [29] nloptr_2.2.1       minqa_1.2.8        dplyr_1.2.1        ggplot2_4.0.5     
     ## [33] boot_1.3-32        vctrs_0.7.3        R6_2.6.1           matrixStats_1.5.0 
     ## [37] lifecycle_1.0.5    fs_2.1.0           car_3.1-5          htmlwidgets_1.6.4 
     ## [41] MASS_7.3-66        ragg_1.5.2         pkgconfig_2.0.3    desc_1.4.3        
     ## [45] pkgdown_2.2.1      RcppParallel_6.2.1 pillar_1.11.1      bslib_0.12.0      
-    ## [49] gtable_0.3.6       glue_1.8.1         Rcpp_1.1.2         systemfonts_1.3.2 
-    ## [53] xfun_0.62          tibble_3.3.1       tidyselect_1.2.1   knitr_1.52        
-    ## [57] dichromat_2.0-1    farver_2.1.2       htmltools_0.5.9    rmarkdown_2.32    
-    ## [61] carData_3.0-6      compiler_4.5.1     S7_0.2.2
+    ## [49] gtable_0.3.6       glue_1.8.1         Rcpp_1.1.2         systemfonts_1.3.5 
+    ## [53] xfun_0.63          tibble_3.3.1       tidyselect_1.2.1   knitr_1.52        
+    ## [57] farver_2.1.2       htmltools_0.5.9    rmarkdown_2.32     carData_3.0-6     
+    ## [61] compiler_4.6.1     S7_1.0.0

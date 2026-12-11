@@ -130,21 +130,26 @@
 \DoxyCodeLine{00126\ }
 \DoxyCodeLine{00127\ \ \ \ \ \ \ fit.estimate\_delta(\ left,\ right,\ tol\ );}
 \DoxyCodeLine{00128\ }
-\DoxyCodeLine{00129\ \ \ \ \ \ \ tbb::mutex::scoped\_lock\ myLock(myMutex);\ }
-\DoxyCodeLine{00130\ \ \ \ \ \ \ result.at(j)\ =\ fit.get\_result();}
-\DoxyCodeLine{00131\ \ \ \ \ \ \ result.at(j).ID\ =\ ids[j];}
-\DoxyCodeLine{00132\ \ \ \ \ \}}
-\DoxyCodeLine{00133\ \ \ \});\ \});}
-\DoxyCodeLine{00134\ }
-\DoxyCodeLine{00135\ \ \ \textcolor{keywordflow}{return}\ result;}
-\DoxyCodeLine{00136\ \}}
-\DoxyCodeLine{00137\ }
-\DoxyCodeLine{00138\ }
-\DoxyCodeLine{00139\ \}}
-\DoxyCodeLine{00140\ }
-\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \textcolor{comment}{//\ get\ result}}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ ModelFitLMM\ res\ =\ fit.get\_result();}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ res.ID\ =\ ids[j];}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ tbb::mutex::scoped\_lock\ myLock(myMutex);\ }
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ result.at(j)\ =\ res;}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00137\ \ \ \ \ \}}
+\DoxyCodeLine{00138\ \ \ \});\ \});}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00141\ \}}
 \DoxyCodeLine{00142\ }
 \DoxyCodeLine{00143\ }
-\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00144\ \}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

@@ -603,65 +603,63 @@
 \DoxyCodeLine{00601\ \ \ \textcolor{comment}{//\ initialize\ with\ standard\ entries}}
 \DoxyCodeLine{00602\ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m}{ModelFitLMM}}\ res\ =\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_acf4e7e484cf01a1863f5532fa758f4e6}{ModelFitLMM}}(\ \textcolor{keyword}{true},\ }
 \DoxyCodeLine{00603\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a3b9d92689eba8306d5e97128e1906929}{get\_logLik}}(),}
-\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a75972b826aae944dd8e2fee2f8510a32}{get\_weights}}(),}
-\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ab26c9aa794c307fdfb5368871a9a3f86}{get\_ru}}(),}
-\DoxyCodeLine{00606\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a479092a5aebd65192991c7fd985a7abb}{get\_y}}(),}
-\DoxyCodeLine{00607\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a074cc2194de60f8f977a98ef352180dd}{get\_delta}}(),}
-\DoxyCodeLine{00608\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ad6af6eb7dba8df5125d6ffe91fe3bfe4}{get\_sigSq\_g}}(),}
-\DoxyCodeLine{00609\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_aa04b4ed744c1c4a8883b67f102199115}{get\_sigSq\_e}}(),}
-\DoxyCodeLine{00610\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_aed0f843fd59bae4513b6cb9610689ce4}{get\_iter}}(),}
-\DoxyCodeLine{00611\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1.0,}
-\DoxyCodeLine{00612\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ac3561fe413ec9677a593dc94480f2a8a}{get\_beta}}());}
-\DoxyCodeLine{00613\ }
-\DoxyCodeLine{00614\ \ \ \textcolor{comment}{//\ set\ additional\ values\ based\ on\ ModelDetail\ md}}
-\DoxyCodeLine{00615\ \ \ mat\ V\ =\ this-\/>\doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a736be97723c5caf642898c7a574bf441}{get\_vcov}}();}
-\DoxyCodeLine{00616\ }
-\DoxyCodeLine{00617\ \ \ \textcolor{keywordflow}{switch}(\ md\ )\{}
-\DoxyCodeLine{00618\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2ab9cd19e431dfc975f4ae5904e3ffb375}{MAX}}:\ \ \ \ \ \ \ }
-\DoxyCodeLine{00619\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2a230e5187507a3507ad7bde480080c191}{MOST}}:}
-\DoxyCodeLine{00620\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_ae7e1abdc7b2918fe78d74f96b2ed56d5}{hatvalues}}\ =\ this-\/>\doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ac7dc82be6500d389ea3874df4816a135}{hatvalues}}();\ }
-\DoxyCodeLine{00621\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2aa987f00d03050fb355d8d246a2c4d4e1}{HIGH}}:\ }
-\DoxyCodeLine{00622\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_a2d6e59e0f7fab81d35e413ff3f7c863d}{residuals}}\ =\ this-\/>\doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a8e7e12e71a603b8595318675cef875b3}{residuals}}();}
-\DoxyCodeLine{00623\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2a41a28e506b339e530c5d8646e971e116}{MEDIUM}}:\ }
-\DoxyCodeLine{00624\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_a6c3ed52bee7cd14f7736f8a6f9717e65}{vcov}}\ =\ V;}
-\DoxyCodeLine{00625\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2ae6d19239f572f83af943279205aea7a0}{LOW}}:\ }
-\DoxyCodeLine{00626\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_a7ddb48d6044cc0ce1eece44f2ac871c3}{se}}\ =\ sqrt(diagvec(V));\ }
-\DoxyCodeLine{00627\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_a2c3704281b2ab5fcd244a4cc4da67386}{rdf}}\ =\ this-\/>\doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ab22d95e858180e69c5a9edc55f803429}{get\_rdf}}();}
-\DoxyCodeLine{00628\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2a6ca21e37e4044b070281fb8ee8a1e4ba}{LEAST}}:\ }
-\DoxyCodeLine{00629\ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{00630\ \ \ \}}
-\DoxyCodeLine{00631\ }
-\DoxyCodeLine{00632\ \ \ \textcolor{comment}{//\ Precompute\ values\ for\ Satterthwaite\ DDF\ to\ be}}
-\DoxyCodeLine{00633\ \ \ \textcolor{comment}{//\ used\ later\ with\ V\ and\ L\ specified}}
-\DoxyCodeLine{00634\ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1_satterthwaite}{Satterthwaite}}\ ddf\_sat(res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a52de38278d89427192225dea05f6effe}{y}}.n\_elem,\ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a2bbf91ed1ba23151b4e19c01ac39a8a6}{sigSq\_g}},\ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a97f68ea3a8db2c89f59c0627e7dde6bc}{sigSq\_e}},\ s,\ Xu,\ Gamma\_XX,\ inv\_s\_delta,\ inv\_s\_delta\_Xu,\ QXX,\ REML,\ isGLMM);}
-\DoxyCodeLine{00635\ }
-\DoxyCodeLine{00636\ \ \ \textcolor{comment}{//\ save\ precomputed\ values}}
-\DoxyCodeLine{00637\ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a413f9e72b0a706934f9d3fa4416c71b7}{hessian\_vc}}\ =\ ddf\_sat.\doxymbox{\hyperlink{classfastglmm_lib_1_1_satterthwaite_a682700f140aa851e12d132ca97e91bbe}{get\_hessian}}();}
-\DoxyCodeLine{00638\ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a40f790d97c715f73db39936020012a12}{A\_sat}}\ =\ ddf\_sat.\doxymbox{\hyperlink{classfastglmm_lib_1_1_satterthwaite_a70655acb0bc307fb27f86df2e3a5218a}{get\_A}}();}
-\DoxyCodeLine{00639\ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a9ea53dc3fa02ace3fe0efe9a66cb39b1}{B\_sat}}\ =\ ddf\_sat.\doxymbox{\hyperlink{classfastglmm_lib_1_1_satterthwaite_a76d4e60b13529a954b85d37dd093c6c2}{get\_B}}();}
-\DoxyCodeLine{00640\ }
-\DoxyCodeLine{00641\ \ \ \textcolor{comment}{//\ if\ returnUS}}
-\DoxyCodeLine{00642\ \ \ \textcolor{comment}{//\ return\ U\ and\ s\ }}
-\DoxyCodeLine{00643\ \ \ \textcolor{keywordflow}{if}(\ returnUS\ )\{}
-\DoxyCodeLine{00644\ \ \ \ \ \textcolor{keywordflow}{switch}(\ dcmp.get\_type()\ )\{}
-\DoxyCodeLine{00645\ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a2ecab82e2cb1387aa8d81e200b406a14a4e9ba2711b6b58af3be78b16012aee64}{GENERAL}}:}
-\DoxyCodeLine{00646\ \ \ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_ac0cf76b01b2fc5b425aedde33f465df5}{setUS}}(U,\ s,\ dcmp.get\_V());}
-\DoxyCodeLine{00647\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{00648\ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a2ecab82e2cb1387aa8d81e200b406a14a46ea8901c2d62c4681cea6fb50d54e6c}{CATEGORICAL}}:}
-\DoxyCodeLine{00649\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ V\ is\ identity}}
-\DoxyCodeLine{00650\ \ \ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_ac0cf76b01b2fc5b425aedde33f465df5}{setUS}}(U,\ s,\ eye<sp\_mat>(U.n\_cols,\ U.n\_cols));}
-\DoxyCodeLine{00651\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
-\DoxyCodeLine{00652\ \ \ \ \ \};}
-\DoxyCodeLine{00653\ \ \ \}}
-\DoxyCodeLine{00654\ }
-\DoxyCodeLine{00655\ \ \ \textcolor{keywordflow}{return}\ res;}
-\DoxyCodeLine{00656\ \}}
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ab26c9aa794c307fdfb5368871a9a3f86}{get\_ru}}(),}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a074cc2194de60f8f977a98ef352180dd}{get\_delta}}(),}
+\DoxyCodeLine{00606\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ad6af6eb7dba8df5125d6ffe91fe3bfe4}{get\_sigSq\_g}}(),}
+\DoxyCodeLine{00607\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_aa04b4ed744c1c4a8883b67f102199115}{get\_sigSq\_e}}(),}
+\DoxyCodeLine{00608\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_aed0f843fd59bae4513b6cb9610689ce4}{get\_iter}}(),}
+\DoxyCodeLine{00609\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1.0,}
+\DoxyCodeLine{00610\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ac3561fe413ec9677a593dc94480f2a8a}{get\_beta}}());}
+\DoxyCodeLine{00611\ }
+\DoxyCodeLine{00612\ \ \ \textcolor{comment}{//\ set\ additional\ values\ based\ on\ ModelDetail\ md}}
+\DoxyCodeLine{00613\ \ \ mat\ V\ =\ this-\/>\doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a736be97723c5caf642898c7a574bf441}{get\_vcov}}();}
+\DoxyCodeLine{00614\ }
+\DoxyCodeLine{00615\ \ \ \textcolor{keywordflow}{switch}(\ md\ )\{}
+\DoxyCodeLine{00616\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2ab9cd19e431dfc975f4ae5904e3ffb375}{MAX}}:\ \ \ \ \ \ \ }
+\DoxyCodeLine{00617\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2a230e5187507a3507ad7bde480080c191}{MOST}}:}
+\DoxyCodeLine{00618\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_ae7e1abdc7b2918fe78d74f96b2ed56d5}{hatvalues}}\ =\ this-\/>\doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ac7dc82be6500d389ea3874df4816a135}{hatvalues}}();\ }
+\DoxyCodeLine{00619\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2aa987f00d03050fb355d8d246a2c4d4e1}{HIGH}}:\ }
+\DoxyCodeLine{00620\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_a2d6e59e0f7fab81d35e413ff3f7c863d}{residuals}}\ =\ this-\/>\doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a8e7e12e71a603b8595318675cef875b3}{residuals}}();}
+\DoxyCodeLine{00621\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2a41a28e506b339e530c5d8646e971e116}{MEDIUM}}:\ }
+\DoxyCodeLine{00622\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_a6c3ed52bee7cd14f7736f8a6f9717e65}{vcov}}\ =\ V;}
+\DoxyCodeLine{00623\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2ae6d19239f572f83af943279205aea7a0}{LOW}}:\ }
+\DoxyCodeLine{00624\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_a7ddb48d6044cc0ce1eece44f2ac871c3}{se}}\ =\ sqrt(diagvec(V));\ }
+\DoxyCodeLine{00625\ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_a2c3704281b2ab5fcd244a4cc4da67386}{rdf}}\ =\ this-\/>\doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_ab22d95e858180e69c5a9edc55f803429}{get\_rdf}}();}
+\DoxyCodeLine{00626\ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a7cbb450b70991b1d13a57f8200c131f2a6ca21e37e4044b070281fb8ee8a1e4ba}{LEAST}}:\ }
+\DoxyCodeLine{00627\ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00628\ \ \ \}}
+\DoxyCodeLine{00629\ }
+\DoxyCodeLine{00630\ \ \ \textcolor{comment}{//\ Precompute\ values\ for\ Satterthwaite\ DDF\ to\ be}}
+\DoxyCodeLine{00631\ \ \ \textcolor{comment}{//\ used\ later\ with\ V\ and\ L\ specified}}
+\DoxyCodeLine{00632\ \ \ \doxymbox{\hyperlink{classfastglmm_lib_1_1_satterthwaite}{Satterthwaite}}\ ddf\_sat(\doxymbox{\hyperlink{classfastglmm_lib_1_1fastlmm_a479092a5aebd65192991c7fd985a7abb}{get\_y}}().n\_elem,\ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a2bbf91ed1ba23151b4e19c01ac39a8a6}{sigSq\_g}},\ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a97f68ea3a8db2c89f59c0627e7dde6bc}{sigSq\_e}},\ s,\ Xu,\ Gamma\_XX,\ inv\_s\_delta,\ inv\_s\_delta\_Xu,\ QXX,\ REML,\ isGLMM);}
+\DoxyCodeLine{00633\ }
+\DoxyCodeLine{00634\ \ \ \textcolor{comment}{//\ save\ precomputed\ values}}
+\DoxyCodeLine{00635\ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a413f9e72b0a706934f9d3fa4416c71b7}{hessian\_vc}}\ =\ ddf\_sat.\doxymbox{\hyperlink{classfastglmm_lib_1_1_satterthwaite_a682700f140aa851e12d132ca97e91bbe}{get\_hessian}}();}
+\DoxyCodeLine{00636\ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a40f790d97c715f73db39936020012a12}{A\_sat}}\ =\ ddf\_sat.\doxymbox{\hyperlink{classfastglmm_lib_1_1_satterthwaite_a70655acb0bc307fb27f86df2e3a5218a}{get\_A}}();}
+\DoxyCodeLine{00637\ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_a9ea53dc3fa02ace3fe0efe9a66cb39b1}{B\_sat}}\ =\ ddf\_sat.\doxymbox{\hyperlink{classfastglmm_lib_1_1_satterthwaite_a76d4e60b13529a954b85d37dd093c6c2}{get\_B}}();}
+\DoxyCodeLine{00638\ }
+\DoxyCodeLine{00639\ \ \ \textcolor{comment}{//\ if\ returnUS}}
+\DoxyCodeLine{00640\ \ \ \textcolor{comment}{//\ return\ U\ and\ s\ }}
+\DoxyCodeLine{00641\ \ \ \textcolor{keywordflow}{if}(\ returnUS\ )\{}
+\DoxyCodeLine{00642\ \ \ \ \ \textcolor{keywordflow}{switch}(\ dcmp.get\_type()\ )\{}
+\DoxyCodeLine{00643\ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a2ecab82e2cb1387aa8d81e200b406a14a4e9ba2711b6b58af3be78b16012aee64}{GENERAL}}:}
+\DoxyCodeLine{00644\ \ \ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_ac0cf76b01b2fc5b425aedde33f465df5}{setUS}}(U,\ s,\ dcmp.get\_V());}
+\DoxyCodeLine{00645\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00646\ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \doxymbox{\hyperlink{namespacefastglmm_lib_a2ecab82e2cb1387aa8d81e200b406a14a46ea8901c2d62c4681cea6fb50d54e6c}{CATEGORICAL}}:}
+\DoxyCodeLine{00647\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ V\ is\ identity}}
+\DoxyCodeLine{00648\ \ \ \ \ \ \ \ \ res.\doxymbox{\hyperlink{classfastglmm_lib_1_1_model_fit_l_m_m_ac0cf76b01b2fc5b425aedde33f465df5}{setUS}}(U,\ s,\ eye<sp\_mat>(U.n\_cols,\ U.n\_cols));}
+\DoxyCodeLine{00649\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00650\ \ \ \ \ \};}
+\DoxyCodeLine{00651\ \ \ \}}
+\DoxyCodeLine{00652\ }
+\DoxyCodeLine{00653\ \ \ \textcolor{keywordflow}{return}\ res;}
+\DoxyCodeLine{00654\ \}}
+\DoxyCodeLine{00655\ }
+\DoxyCodeLine{00656\ }
 \DoxyCodeLine{00657\ }
-\DoxyCodeLine{00658\ }
+\DoxyCodeLine{00658\ \}\ \textcolor{comment}{//\ end\ namespace}}
 \DoxyCodeLine{00659\ }
-\DoxyCodeLine{00660\ \}\ \textcolor{comment}{//\ end\ namespace}}
-\DoxyCodeLine{00661\ }
-\DoxyCodeLine{00662\ }
-\DoxyCodeLine{00663\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00660\ }
+\DoxyCodeLine{00661\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

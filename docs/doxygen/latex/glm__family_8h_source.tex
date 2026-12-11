@@ -285,30 +285,30 @@
 \DoxyCodeLine{00291\ \ \ \ \ shared\_ptr<GLMFamily>\ fam;}
 \DoxyCodeLine{00292\ }
 \DoxyCodeLine{00293\ \ \ \ \ \textcolor{keywordflow}{if}(\ family\ ==\ \textcolor{stringliteral}{"{}gaussian"{}}\ ||\ family\ ==\ \textcolor{stringliteral}{"{}gaussian/identity"{}}\ )\{}
-\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ fam\ =\ shared\_ptr<GLMFamily>(\textcolor{keyword}{new}\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_gaussian_identity_a05f05c080c7783f79a3f3c8c0064bb3f}{GaussianIdentity}}());}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ fam\ =\ make\_unique<GaussianIdentity>();}
 \DoxyCodeLine{00295\ \ \ \ \ \}}
 \DoxyCodeLine{00296\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\ family\ ==\ \textcolor{stringliteral}{"{}binomial/logit"{}}\ )\{}
-\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ fam\ =\ shared\_ptr<GLMFamily>(\textcolor{keyword}{new}\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_binomial_logit_ac0089b143646ff87efb876646b306d16}{BinomialLogit}}());}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ fam\ =\ make\_unique<BinomialLogit>();}
 \DoxyCodeLine{00298\ \ \ \ \ \}}
 \DoxyCodeLine{00299\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\ family\ ==\ \textcolor{stringliteral}{"{}binomial/probit"{}}\ )\{}
-\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ fam\ =\ shared\_ptr<GLMFamily>(\textcolor{keyword}{new}\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_binomial_probit_a4d2a1c545851ddbf36c88a4ba823d79f}{BinomialProbit}}());}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ fam\ =\ make\_unique<BinomialProbit>();}
 \DoxyCodeLine{00301\ \ \ \ \ \}}
 \DoxyCodeLine{00302\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\ family\ ==\ \textcolor{stringliteral}{"{}poisson/log"{}}\ )\{}
-\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ fam\ =\ shared\_ptr<GLMFamily>(\textcolor{keyword}{new}\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_poisson_log_ad0a190b55ae6ddd71841e1ffaa683384}{PoissonLog}}());}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ fam\ =\ make\_unique<PoissonLog>();}
 \DoxyCodeLine{00304\ \ \ \ \ \}}
 \DoxyCodeLine{00305\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\ family\ ==\ \textcolor{stringliteral}{"{}quasibinomial/logit"{}}\ )\{}
-\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ fam\ =\ shared\_ptr<GLMFamily>(\textcolor{keyword}{new}\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_quasibinomial_logit}{QuasibinomialLogit}}());}
+\DoxyCodeLine{00306\ \ \ \ \ \ \ \ \ fam\ =\ make\_unique<QuasibinomialLogit>();}
 \DoxyCodeLine{00307\ \ \ \ \ \}}
 \DoxyCodeLine{00308\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\ family\ ==\ \textcolor{stringliteral}{"{}quasipoisson/log"{}}\ )\{}
-\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ fam\ =\ shared\_ptr<GLMFamily>(\textcolor{keyword}{new}\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_quasipoisson_log}{QuasipoissonLog}}());}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ fam\ =\ make\_unique<QuasipoissonLog>();}
 \DoxyCodeLine{00310\ \ \ \ \ \}}
 \DoxyCodeLine{00311\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\ family\ ==\ \textcolor{stringliteral}{"{}nb"{}}\ )\{}
-\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ fam\ =\ shared\_ptr<GLMFamily>(\textcolor{keyword}{new}\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_n_b_a1d7bfac44cbefbc3d9ef8de5230f84ad}{NB}}());}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ fam\ =\ make\_unique<NB>();}
 \DoxyCodeLine{00313\ \ \ \ \ \}}
 \DoxyCodeLine{00314\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\ regex\_search(\ family,\ regex(\textcolor{stringliteral}{"{}\string^nb:"{}}))\ )\{}
 \DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ theta\_str\ =\ regex\_replace(\ family,\ regex(\textcolor{stringliteral}{"{}\string^nb:"{}}),\ \textcolor{stringliteral}{"{}"{}});}
 \DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ theta\ =\ atof(theta\_str.c\_str());}
-\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ fam\ =\ shared\_ptr<GLMFamily>(\textcolor{keyword}{new}\ \doxymbox{\hyperlink{classfastglmm_lib_1_1_n_b_a1d7bfac44cbefbc3d9ef8de5230f84ad}{NB}}(theta));}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ fam\ =\ make\_unique<NB>(theta);}
 \DoxyCodeLine{00318\ \ \ \ \ \}\textcolor{keywordflow}{else}\{}
 \DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ invalid\_argument(\ \textcolor{stringliteral}{"{}Invalid\ GLM\ family:\ "{}}\ +\ family\ );}
 \DoxyCodeLine{00320\ \ \ \ \ \}}
